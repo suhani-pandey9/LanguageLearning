@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #f6d365, #fda085, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: #333;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 2.5rem;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .word {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .translation {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        button {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #1976D2, #0D47A1);
+            transform: scale(1.05);
+        }
+
+        .quiz {
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .quiz input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Language Learning App</h1>
+    <div class="container">
+        <div class="card">
+            <div class="word" id="word">Hola</div>
+            <div class="translation" id="translation">Hello (in Spanish)</div>
+        </div>
+        <button onclick="showTranslation()">Show Translation</button>
+        <button onclick="nextWord()">Next Word</button>
+
+        <div class="quiz">
+            <p>Translate "Bonjour":</p>
+            <input type="text" id="quizAnswer" placeholder="Your answer">
+            <button onclick="checkAnswer()">Check</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const words = [
+            { word: "Hola", translation: "Hello (in Spanish)" },
+            { word: "Bonjour", translation: "Hello (in French)" },
+            { word: "Danke", translation: "Thank you (in German)" },
+            { word: "Ciao", translation: "Hi/Bye (in Italian)" },
+            { word: "Namaste", translation: "Hello (in Hindi)" }
+        ];
+
+        let currentIndex = 0;
+
+        function showTranslation() {
+            document.getElementById("translation").style.display = "block";
+        }
+
+        function nextWord() {
+            currentIndex = (currentIndex + 1) % words.length;
+            document.getElementById("word").innerText = words[currentIndex].word;
+            document.getElementById("translation").innerText = words[currentIndex].translation;
+            document.getElementById("translation").style.display = "none";
+        }
+
+        function checkAnswer() {
+            const answer = document.getElementById("quizAnswer").value.trim().toLowerCase();
+            const correct = "hello";
+            if(answer === correct) {
+                document.getElementById("result").innerText = "✅ Correct!";
+                document.getElementById("result").style.color = "green";
+            } else {
+                document.getElementById("result").innerText = "❌ Wrong! Correct answer is 'Hello'.";
+                document.getElementById("result").style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
